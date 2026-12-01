@@ -14,7 +14,9 @@
     "HAM_DIAGRAM": "https://www.hamilton.ca/sites/default/files/2023-02/wastewater-treatment-diagram-water-treatment-process-v2.pdf",
     "HAM_NACS": "https://nacsworld.com/project/woodward-ave-wastewater-treatment-plant",
     "TOR_FACILITY": "https://www.toronto.ca/services-payments/water-environment/managing-sewage-in-toronto/ashbridges-bay-treatment-plant/",
-    "TOR_AR_2025": "https://www.toronto.ca/wp-content/uploads/2026/06/9914-2025-TAB-Annual-Report-Final-AODA.pdf"
+    "TOR_AR_2025": "https://www.toronto.ca/wp-content/uploads/2026/06/9914-2025-TAB-Annual-Report-Final-AODA.pdf",
+    "KIT_T2022_195": "https://regionofwaterloo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/2fa4ef5e-4f5b-403b-9f62-74fd498c98c6",
+    "KIT_ENGAGE": "https://www.engagewr.ca/kitchener-wastewater-treatment-plant"
   },
   "plants": {
     "waterloo": {
@@ -35,20 +37,23 @@
       "plantWay": "way/154430088",
       "units": {
         "primary":   { "ways": ["way/39457430"], "shape": "lanes", "lanes": 4, "basis": "SOURCE", "note": "EA Fig. 2-1 (Site Plan, p.11) puts 'Preliminary and Primary Treatment' at this partitioned rectangle SW of Plant 2 (located by matching the figure to the ortho); T2021-134 confirms four rectangular primaries (3 Fujiwara mechanisms each). OSM maps the outer wall only — the 4 lanes are split evenly inside it (ESTIMATE).", "refs": ["KIT_EA","KIT_T2021_134"] },
-        "aeration":  { "ways": ["way/815746498","way/815746499"], "shape": "basin", "basis": "ESTIMATE", "note": "Two OSM wastewater outlines with plug-flow lanes on the former biosolids-lagoon site — the Plant 3 aeration tanks per EA Contract 4 (lagoons decommissioned in Contract 1).", "refs": ["KIT_EA","KIT_T2024_180"] },
-        "secondary": { "ways": ["way/815746500","way/815746501","way/815746502","way/815746503","way/815746504","way/815746505","way/815746494","way/815746495","way/815746496","way/815746497"], "shape": "cyl", "basis": "ESTIMATE", "note": "Ten OSM content=sewage circles on the lagoon site (6 × r≈19.3 m, 4 × r≈16.8 m); EA Contract 4 describes new final clarifiers in groups of four.", "refs": ["KIT_EA"] },
+        "aeration":  { "ways": ["way/815746498","way/815746499"], "shape": "basin", "basis": "SOURCE", "note": "EA Fig. 2-1 (p.11) site plan matched to the ortho: way/815746498 is the Plant 2 aeration block (yellow 'Plant 2' box; upgraded in Phase 2 per TM2 §3.1.4) and way/815746499 sits on the former biosolids lagoons, where the EA (Contract 4) and TM2 place the new Plant 3/4 aeration tanks. Interpretation = figure-to-ortho matching; OSM outlines are the geometry.", "refs": ["KIT_EA","ROW_TM2_2017","KIT_T2024_180"] },
+        "secondary": { "ways": ["way/815746500","way/815746501","way/815746502","way/815746503","way/815746504","way/815746505","way/815746494","way/815746495","way/815746496","way/815746497"], "shape": "cyl", "basis": "SOURCE", "note": "Plant 2: the 4 smaller circles (way/815746494–497, r≈16.8 m) inside the EA Fig. 2-1 'Plant 2' box. Plants 3/4: the 6 larger circles (way/815746500–505, r≈19.3 m) on the former lagoon site (EA Contract 4 / TM2: new secondary clarifiers replacing Plant 1). Located by figure-to-ortho matching.", "refs": ["KIT_EA","ROW_TM2_2017"] },
         "headworks": { "ways": ["way/815746510"], "shape": "building", "basis": "ESTIMATE", "note": "≈1,060 m² OSM building immediately SE of the primaries; EA Fig. 2-1 co-locates preliminary + primary treatment and Contract 3A replaces the headworks.", "refs": ["KIT_EA"] },
         "disinfection": { "ways": ["way/815746506"], "shape": "building", "basis": "ESTIMATE", "note": "1,355 m² OSM building on the river side near the old chlorination/dechlorination facility (Fig. 2-1); EA: new UV disinfection + effluent pumping station.", "refs": ["KIT_EA"] },
         "solids":    { "ways": ["way/492461481"], "shape": "building", "basis": "ESTIMATE", "note": "948 m² OSM building between the Plant 3 tanks — taken as the WAS thickening building (EA Contract 5 'new sludge thickening'). Dewatering is off-site at Manitou Dr.", "refs": ["KIT_EA"] }
       },
       "keepHeuristic": ["digesters"],
       "notes": { "digesters": "Digestion Complex at way/515109518 per EA Fig. 2-1 (SOURCE); tank circles fitted inside the OSM building outline (v0.3.13)." },
-      "unmapped": [
-        "Plant 1 aeration grid and 4 Plant 2 circular clarifiers are visible in the ortho (between the digestion complex and the primaries) but have no OSM polygon — not modelled (Plant 1 is slated for decommissioning in EA Phase 3).",
-        "Plant 2 aeration tanks: no OSM polygon."
-      ],
+      "unmapped": [],
       "conflicts": [
-        "v0.3.13–0.3.15 placed 45×18 m synthetic primaries on open ground east of the clarifiers and used way/39457430 as aeration; EA Fig. 2-1 shows that rectangle is the primary facility (Code Critic P0)."
+        "v0.3.13–0.3.15 placed 45×18 m synthetic primaries on open ground east of the clarifiers and used way/39457430 as aeration; EA Fig. 2-1 shows that rectangle is the primary facility (Code Critic P0).",
+        "v0.3.16 first pass listed the Plant 1 aeration grid + 4 circles as 'visible in the ortho, not in OSM'. That came from the in-app Bing Aerial, which predates the 2023 demolition; OSM (demolished:* lifecycle tags) and 2025 Esri imagery agree they are gone. Bing ortho in-app will still show them until Bing refreshes."
+      ],
+      "excluded": [
+        { "way": "way/39458293", "reason": "Plant 1 aeration grid (EA Fig. 2-1 'Plant 1' box). Demolished 2023 (T2022-195 Plant 1 Demolition; EngageWR: abandoned aeration demolished Jun–Aug 2023, area backfilled Dec 2023). OSM tags demolished:*; Esri World Imagery (Vantor WV02, 2025-06-02) shows grass. Not modelled. https://regionofwaterloo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/2fa4ef5e-4f5b-403b-9f62-74fd498c98c6 https://www.engagewr.ca/kitchener-wastewater-treatment-plant" },
+        { "way": "way/815746490–493", "reason": "4 Plant 1 secondary clarifiers (EA Fig. 2-1 'Plant 1' box). Demolished Apr–Jul 2023 (T2022-195; EngageWR). OSM demolished:*; grass in 2025-06-02 Esri imagery. Not modelled." },
+        { "way": "way/827902457–458", "reason": "Plant 1 digesters (demolished 2023 per T2022-195; OSM demolished:*). Not modelled." }
       ]
     },
     "galt": {
@@ -92,7 +97,7 @@
       "plantWay": "way/816956510",
       "units": {
         "primary":   { "ways": ["way/816956511"], "shape": "basin", "label": "Oxidation Ditch", "basis": "SOURCE", "note": "Racetrack-shaped OSM water=wastewater outline (980 m²) — the oxidation ditch named in the Master Plan.", "refs": ["STJ_MP_2013","ROW_TM2_2017"] },
-        "secondary": { "synthetic": { "circles": [[56.0, 8.0, 6.5],[56.0, -8.0, 6.5]] }, "shape": "cyl", "basis": "ESTIMATE", "note": "Secondary clarifiers are not mapped in OSM; two r=6.5 m tanks (sized for ~1.45 MLD at ~20 m³/m²·d) placed on open grass east of the ditch (ortho cross-check). Geometry and position are ESTIMATE.", "refs": ["ROW_TM2_2017"] },
+        "secondary": { "synthetic": { "circles": [[56.0,8.0,6.5],[56.0,-8.0,6.5]] }, "shape": "cyl", "basis": "ESTIMATE", "note": "Secondary clarifiers are not mapped in OSM; two r=6.5 m tanks (sized for ~1.45 MLD at ~20 m³/m²·d) placed on open grass east of the ditch (ortho cross-check). Geometry and position are ESTIMATE.", "refs": ["ROW_TM2_2017"] },
         "headworks": { "ways": ["way/506577993"], "shape": "building", "basis": "ESTIMATE", "note": "478 m² OSM building at the site entrance — taken as the headworks/control building.", "refs": ["STJ_MP_2013"] },
         "tertiary":  { "ways": ["way/506577992"], "shape": "building", "basis": "ESTIMATE", "note": "558 m² OSM building — taken as the tertiary filter + UV building.", "refs": ["STJ_MP_2013"] },
         "solids":    { "ways": ["way/506577994"], "shape": "building", "basis": "ESTIMATE", "note": "66 m² OSM building — aerated sludge holding blower/control kiosk.", "refs": ["STJ_MP_2013"] }

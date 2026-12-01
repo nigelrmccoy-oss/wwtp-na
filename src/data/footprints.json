@@ -18,7 +18,7 @@
   "TOR_AR_2025": "https://www.toronto.ca/wp-content/uploads/2026/06/9914-2025-TAB-Annual-Report-Final-AODA.pdf",
   "KIT_T2022_195": "https://regionofwaterloo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/2fa4ef5e-4f5b-403b-9f62-74fd498c98c6",
   "KIT_ENGAGE": "https://www.engagewr.ca/kitchener-wastewater-treatment-plant",
-  "ROW_WWTMP_2018_FIG": "https://www.regionofwaterloo.ca/media/j45krx0g/ws2018wastewater_treatment_master_plan_wwtmp_final_report.pdf#page=174"
+  "STJ_MP_2013_FIG22": "https://media-003-ca.cdn.govstack.com/regionofwaterloo-018-ca/media/t0ulq1fg/stjacobselmirawastewatertreatmentmasterplan2013final-aoda.pdf#page=22"
  },
  "plants": {
   "waterloo": {
@@ -4423,32 +4423,57 @@
      "synthetic": {
       "circles": [
        [
-        56.0,
-        8.0,
-        6.5
+        -14.3,
+        -10.7,
+        5.75
        ],
        [
-        56.0,
-        -8.0,
-        6.5
+        -1.8,
+        -9.4,
+        5.75
        ]
       ]
      },
      "shape": "cyl",
-     "basis": "ESTIMATE",
-     "note": "Secondary clarifiers are not mapped in OSM; two r=6.5 m tanks (sized for ~1.45 MLD at ~20 m\u00b3/m\u00b2\u00b7d) placed on open grass east of the ditch (ortho cross-check). Geometry and position are ESTIMATE.",
+     "basis": "SOURCE",
+     "note": "Two 11.5 m-diameter secondary clarifiers (104 m\u00b2 each, 208 m\u00b2 total \u2014 Master Plan 2013 \u00a76.4; TM2 Table 58). MP Fig. 2.2 labels Secondary Clarifier No 1/No 2 side by side directly north of the Process Building; MP \u00a72/\u00a76.4: they are 'covered with a semi-permanent structure' \u2014 that cover is OSM building way/506577992 (blue roof in 2025 Esri imagery). Circles centred on the cover's long axis, 12.5 m apart, aligned with the Process Building centre; exact centres ESTIMATE.",
      "sources": [
+      "https://media-003-ca.cdn.govstack.com/regionofwaterloo-018-ca/media/t0ulq1fg/stjacobselmirawastewatertreatmentmasterplan2013final-aoda.pdf#page=22",
+      "https://media-003-ca.cdn.govstack.com/regionofwaterloo-018-ca/media/t0ulq1fg/stjacobselmirawastewatertreatmentmasterplan2013final-aoda.pdf",
       "https://www.regionofwaterloo.ca/media/tt5lt0qf/ws2018v2-tech_memo_2-wwtmp-current_status_and_capacity_assessment-may2017.pdf"
      ],
      "osm": []
     },
     "headworks": {
+     "synthetic": {
+      "rects": [
+       [
+        -6.0,
+        30.5,
+        6.0,
+        5.0
+       ]
+      ]
+     },
      "shape": "building",
-     "basis": "ESTIMATE",
-     "note": "478 m\u00b2 OSM building at the site entrance \u2014 taken as the headworks/control building.",
+     "height": 2.5,
+     "basis": "SOURCE",
+     "note": "MP 2013 Fig. 2.2 labels the Raw Influent Pumping Chamber at the south side of the Process Building (way/506577993); screens/grit (TM2 Table 58) are in that building, which the model already uses for the tertiary filters. Shown as a 6 \u00d7 5 m low chamber there so both units stay distinct; geometry ESTIMATE.",
+     "sources": [
+      "https://media-003-ca.cdn.govstack.com/regionofwaterloo-018-ca/media/t0ulq1fg/stjacobselmirawastewatertreatmentmasterplan2013final-aoda.pdf#page=22",
+      "https://www.regionofwaterloo.ca/media/tt5lt0qf/ws2018v2-tech_memo_2-wwtmp-current_status_and_capacity_assessment-may2017.pdf"
+     ],
+     "osm": []
+    },
+    "tertiary": {
+     "shape": "building",
+     "basis": "SOURCE",
+     "note": "Process Building (481 m\u00b2) \u2014 labelled on MP 2013 Fig. 2.2; WWTMP 2018 Fig. 17 marks this building 'Tertiary filters & disinfection system upgrades' (3 deep-bed filters + 1 UV channel, TM2 Table 58). Headworks equipment shares this building.",
      "sources": [
       "https://www.openstreetmap.org/way/506577993",
-      "https://media-003-ca.cdn.govstack.com/regionofwaterloo-018-ca/media/t0ulq1fg/stjacobselmirawastewatertreatmentmasterplan2013final-aoda.pdf"
+      "https://media-003-ca.cdn.govstack.com/regionofwaterloo-018-ca/media/t0ulq1fg/stjacobselmirawastewatertreatmentmasterplan2013final-aoda.pdf#page=22",
+      "https://www.regionofwaterloo.ca/media/j45krx0g/ws2018wastewater_treatment_master_plan_wwtmp_final_report.pdf",
+      "https://www.regionofwaterloo.ca/media/tt5lt0qf/ws2018v2-tech_memo_2-wwtmp-current_status_and_capacity_assessment-may2017.pdf"
      ],
      "osm": [
       {
@@ -4479,49 +4504,13 @@
       }
      ]
     },
-    "tertiary": {
-     "shape": "building",
-     "basis": "ESTIMATE",
-     "note": "558 m\u00b2 OSM building \u2014 taken as the tertiary filter + UV building.",
-     "sources": [
-      "https://www.openstreetmap.org/way/506577992",
-      "https://media-003-ca.cdn.govstack.com/regionofwaterloo-018-ca/media/t0ulq1fg/stjacobselmirawastewatertreatmentmasterplan2013final-aoda.pdf"
-     ],
-     "osm": [
-      {
-       "way": "way/506577992",
-       "url": "https://www.openstreetmap.org/way/506577992",
-       "areaM2": 562,
-       "tags": {
-        "building": "yes"
-       },
-       "ring": [
-        [
-         -26.32,
-         -19.41
-        ],
-        [
-         11.13,
-         -15.52
-        ],
-        [
-         9.58,
-         -0.67
-        ],
-        [
-         -27.87,
-         -4.56
-        ]
-       ]
-      }
-     ]
-    },
     "solids": {
      "shape": "building",
      "basis": "ESTIMATE",
-     "note": "66 m\u00b2 OSM building \u2014 aerated sludge holding blower/control kiosk.",
+     "note": "67 m\u00b2 OSM building \u2014 MP 2013 Fig. 2.2 labels it the Control Building, with the 40 m\u00b3 aerated sludge holding tank beside it and the 123 m\u00b3 holding tank SE of the ditch (OSM way/816956512, 41 m\u00b2). Kept as the solids/blower kiosk; role still ESTIMATE.",
      "sources": [
       "https://www.openstreetmap.org/way/506577994",
+      "https://media-003-ca.cdn.govstack.com/regionofwaterloo-018-ca/media/t0ulq1fg/stjacobselmirawastewatertreatmentmasterplan2013final-aoda.pdf#page=22",
       "https://media-003-ca.cdn.govstack.com/regionofwaterloo-018-ca/media/t0ulq1fg/stjacobselmirawastewatertreatmentmasterplan2013final-aoda.pdf"
      ],
      "osm": [
@@ -4556,11 +4545,19 @@
    },
    "keepHeuristic": [],
    "notes": {},
-   "excluded": [],
+   "excluded": [
+    {
+     "way": "way/506577992",
+     "reason": "Semi-permanent cover over the 2 secondary clarifiers (MP 2013 \u00a76.4); the clarifiers are modelled inside its outline instead of the cover."
+    }
+   ],
    "unmapped": [
     "Aerated sludge holding tank and UV channel have no OSM polygon."
    ],
-   "conflicts": []
+   "conflicts": [
+    "v0.3.16 first pass used OSM building way/506577992 as the tertiary building and put two r=6.5 m clarifiers east of the ditch. MP 2013 Fig. 2.2 shows the clarifiers under that building's footprint (semi-permanent cover, MP \u00a76.4) and the tertiary filters in the Process Building (WWTMP 2018 Fig. 17). Corrected.",
+    "Aerated sludge holding: TM2 Table 58 lists 1 tank, 195 m\u00b3; MP 2013 Fig. 2.2 shows two (123 m\u00b3 + 40 m\u00b3 = 163 m\u00b3). OSM maps the larger as 41 m\u00b2 (\u224863 m\u00b2 implied by 123 m\u00b3 at 1.96 m SWD)."
+   ]
   }
  },
  "osmBase": "2026-11-30T21:26:05Z",

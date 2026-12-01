@@ -18,7 +18,8 @@ export interface RegistryUnit {
   label?: string;
   lanes?: number;
   height?: number;
-  synthetic?: { circles: number[][] };
+  /** Invented geometry (ESTIMATE): circles [x, z, r]; rects [x, z, width(E–W), depth(N–S)] in local metres. */
+  synthetic?: { circles?: number[][]; rects?: number[][] };
   sources: string[];
   osm: { way: string; url: string; areaM2: number; ring: number[][] }[];
 }
@@ -1267,7 +1268,10 @@ function registrySourceNote(u: RegistryUnit): string {
 function registrySnap(id: string, u: RegistryUnit, prev: GisUnitSnap | undefined): GisUnitSnap | null {
   let fps: FootprintRing[];
   if (u.synthetic) {
-    fps = u.synthetic.circles.map(([x, z, r]) => ({ ...ringFootprint(circleRing(x, z, r), 'clarifier'), cx: x, cz: z, area: Math.PI * r * r }));
+    fps = [
+      ...(u.synthetic.circles ?? []).map(([x, z, r]) => ({ ...ringFootprint(circleRing(x, z, r), 'clarifier'), cx: x, cz: z, area: Math.PI * r * r })),
+      ...(u.synthetic.rects ?? []).map(([x, z, w, d]) => ringFootprint(rectRing(x, z, w / 2, d / 2, 0), 'other')),
+    ];
   } else if (u.shape === 'lanes') {
     fps = u.osm.flatMap((o) => laneFootprints(o.ring, u.lanes ?? 2));
   } else {

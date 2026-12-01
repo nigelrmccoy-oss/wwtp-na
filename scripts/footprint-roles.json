@@ -17,7 +17,7 @@
     "TOR_AR_2025": "https://www.toronto.ca/wp-content/uploads/2026/06/9914-2025-TAB-Annual-Report-Final-AODA.pdf",
     "KIT_T2022_195": "https://regionofwaterloo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/2fa4ef5e-4f5b-403b-9f62-74fd498c98c6",
     "KIT_ENGAGE": "https://www.engagewr.ca/kitchener-wastewater-treatment-plant",
-    "ROW_WWTMP_2018_FIG": "https://www.regionofwaterloo.ca/media/j45krx0g/ws2018wastewater_treatment_master_plan_wwtmp_final_report.pdf#page=174"
+    "STJ_MP_2013_FIG22": "https://media-003-ca.cdn.govstack.com/regionofwaterloo-018-ca/media/t0ulq1fg/stjacobselmirawastewatertreatmentmasterplan2013final-aoda.pdf#page=22"
   },
   "plants": {
     "waterloo": {
@@ -98,13 +98,17 @@
       "plantWay": "way/816956510",
       "units": {
         "primary":   { "ways": ["way/816956511"], "shape": "basin", "label": "Oxidation Ditch", "basis": "SOURCE", "note": "Racetrack-shaped OSM water=wastewater outline (980 m²) — the oxidation ditch named in the Master Plan.", "refs": ["STJ_MP_2013","ROW_TM2_2017"] },
-        "secondary": { "synthetic": { "circles": [[56.0,8.0,6.5],[56.0,-8.0,6.5]] }, "shape": "cyl", "basis": "ESTIMATE", "note": "Secondary clarifiers are not mapped in OSM; two r=6.5 m tanks (sized for ~1.45 MLD at ~20 m³/m²·d) placed on open grass east of the ditch (ortho cross-check). Geometry and position are ESTIMATE.", "refs": ["ROW_TM2_2017"] },
-        "headworks": { "ways": ["way/506577993"], "shape": "building", "basis": "ESTIMATE", "note": "478 m² OSM building at the site entrance — taken as the headworks/control building.", "refs": ["STJ_MP_2013"] },
-        "tertiary":  { "ways": ["way/506577992"], "shape": "building", "basis": "ESTIMATE", "note": "558 m² OSM building — taken as the tertiary filter + UV building.", "refs": ["STJ_MP_2013"] },
-        "solids":    { "ways": ["way/506577994"], "shape": "building", "basis": "ESTIMATE", "note": "66 m² OSM building — aerated sludge holding blower/control kiosk.", "refs": ["STJ_MP_2013"] }
+        "secondary": { "synthetic": { "circles": [[-14.3,-10.7,5.75],[-1.8,-9.4,5.75]] }, "shape": "cyl", "basis": "SOURCE", "note": "Two 11.5 m-diameter secondary clarifiers (104 m² each, 208 m² total — Master Plan 2013 §6.4; TM2 Table 58). MP Fig. 2.2 labels Secondary Clarifier No 1/No 2 side by side directly north of the Process Building; MP §2/§6.4: they are 'covered with a semi-permanent structure' — that cover is OSM building way/506577992 (blue roof in 2025 Esri imagery). Circles centred on the cover's long axis, 12.5 m apart, aligned with the Process Building centre; exact centres ESTIMATE.", "refs": ["STJ_MP_2013_FIG22","STJ_MP_2013","ROW_TM2_2017"] },
+        "headworks": { "synthetic": { "rects": [[-6.0,30.5,6.0,5.0]] }, "shape": "building", "height": 2.5, "basis": "SOURCE", "note": "MP 2013 Fig. 2.2 labels the Raw Influent Pumping Chamber at the south side of the Process Building (way/506577993); screens/grit (TM2 Table 58) are in that building, which the model already uses for the tertiary filters. Shown as a 6 × 5 m low chamber there so both units stay distinct; geometry ESTIMATE.", "refs": ["STJ_MP_2013_FIG22","ROW_TM2_2017"] },
+        "tertiary":  { "ways": ["way/506577993"], "shape": "building", "basis": "SOURCE", "note": "Process Building (481 m²) — labelled on MP 2013 Fig. 2.2; WWTMP 2018 Fig. 17 marks this building 'Tertiary filters & disinfection system upgrades' (3 deep-bed filters + 1 UV channel, TM2 Table 58). Headworks equipment shares this building.", "refs": ["STJ_MP_2013_FIG22","ROW_WWTMP_2018","ROW_TM2_2017"] },
+        "solids":    { "ways": ["way/506577994"], "shape": "building", "basis": "ESTIMATE", "note": "67 m² OSM building — MP 2013 Fig. 2.2 labels it the Control Building, with the 40 m³ aerated sludge holding tank beside it and the 123 m³ holding tank SE of the ditch (OSM way/816956512, 41 m²). Kept as the solids/blower kiosk; role still ESTIMATE.", "refs": ["STJ_MP_2013_FIG22","STJ_MP_2013"] }
       },
       "unmapped": ["Aerated sludge holding tank and UV channel have no OSM polygon."],
-      "conflicts": []
+      "conflicts": [
+        "v0.3.16 first pass used OSM building way/506577992 as the tertiary building and put two r=6.5 m clarifiers east of the ditch. MP 2013 Fig. 2.2 shows the clarifiers under that building's footprint (semi-permanent cover, MP §6.4) and the tertiary filters in the Process Building (WWTMP 2018 Fig. 17). Corrected.",
+        "Aerated sludge holding: TM2 Table 58 lists 1 tank, 195 m³; MP 2013 Fig. 2.2 shows two (123 m³ + 40 m³ = 163 m³). OSM maps the larger as 41 m² (≈63 m² implied by 123 m³ at 1.96 m SWD)."
+      ],
+      "excluded": [{ "way": "way/506577992", "reason": "Semi-permanent cover over the 2 secondary clarifiers (MP 2013 §6.4); the clarifiers are modelled inside its outline instead of the cover." }]
     }
   }
 }

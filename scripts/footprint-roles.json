@@ -16,22 +16,23 @@
     "TOR_FACILITY": "https://www.toronto.ca/services-payments/water-environment/managing-sewage-in-toronto/ashbridges-bay-treatment-plant/",
     "TOR_AR_2025": "https://www.toronto.ca/wp-content/uploads/2026/06/9914-2025-TAB-Annual-Report-Final-AODA.pdf",
     "KIT_T2022_195": "https://regionofwaterloo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/2fa4ef5e-4f5b-403b-9f62-74fd498c98c6",
-    "KIT_ENGAGE": "https://www.engagewr.ca/kitchener-wastewater-treatment-plant"
+    "KIT_ENGAGE": "https://www.engagewr.ca/kitchener-wastewater-treatment-plant",
+    "ROW_WWTMP_2018_FIG": "https://www.regionofwaterloo.ca/media/j45krx0g/ws2018wastewater_treatment_master_plan_wwtmp_final_report.pdf#page=174"
   },
   "plants": {
     "waterloo": {
       "plantWay": "way/398629823",
       "units": {
-        "primary":   { "ways": ["way/799495395","way/799495396","way/799495397","way/799495398"], "shape": "cyl", "basis": "ESTIMATE", "note": "Four OSM water=wastewater circles (≈403 m² each, r≈11 m) beside the digesters; smallest circular tanks upstream of aeration, so taken as primaries.", "refs": ["ROW_TM2_2017","WAT_AER_UV_2023"] },
+        "primary":   { "ways": ["way/799495395","way/799495396","way/799495397","way/799495398"], "shape": "cyl", "basis": "SOURCE", "note": "TM2 Table 12: 4 circular primary clarifiers, 1,640 m² total (410 m² each) — matches the 4 OSM water=wastewater circles (406 m² each, r≈11.4 m) beside the digesters. WWTMP 2018 Fig. 15 (p.143) shows the same 4-circle group west of the main building.", "refs": ["ROW_TM2_2017","ROW_WWTMP_2018"] },
         "aeration":  { "ways": ["way/39945504"], "shape": "basin", "basis": "ESTIMATE", "note": "Single L-shaped OSM wastewater polygon (≈5,200 m²); ortho shows anoxic cells (NW leg) and the aeration grid as one outline. 2023 tender confirms anoxic-zone mixers and a primary effluent channel feeding it.", "refs": ["WAT_AER_UV_2023","WAT_T2024_198"] },
-        "secondary": { "ways": ["way/799495388","way/799495389","way/799495390","way/799495391"], "shape": "cyl", "basis": "ESTIMATE", "note": "Four OSM content=sewage circles (≈1,063 m², r≈18.4 m) downstream (east) of aeration.", "refs": ["ROW_TM2_2017"] },
+        "secondary": { "ways": ["way/799495388","way/799495389","way/799495390","way/799495391"], "shape": "cyl", "basis": "SOURCE", "note": "TM2 Table 12: 4 circular secondary clarifiers, 4,208 m² total (1,052 m² each) — matches the 4 OSM content=sewage circles (1,071 m² each, r≈18.5 m) east of aeration (also shown in WWTMP 2018 Fig. 15).", "refs": ["ROW_TM2_2017","ROW_WWTMP_2018"] },
         "digesters": { "ways": ["way/799495393","way/799495394"], "shape": "cyl", "basis": "OSM-TAGGED", "note": "OSM man_made=storage_tank, content=sewage.", "refs": [] },
-        "headworks": { "ways": ["way/799495413"], "shape": "building", "basis": "ESTIMATE", "note": "≈440 m² OSM building on the west side, upstream of the primaries; OSM does not name it.", "refs": ["ROW_TM2_2017"] },
-        "solids":    { "ways": ["way/799495404"], "shape": "building", "basis": "ESTIMATE", "note": "Largest OSM building (≈2,130 m²) between primaries/digesters and aeration — taken as the WAS thickening / centrifuge dewatering building. Could instead be the blower building (T2024-198).", "refs": ["ROW_TM2_2017","WAT_T2024_198"] },
-        "disinfection": { "ways": ["way/799495409"], "shape": "building", "basis": "ESTIMATE", "note": "≈640 m² OSM building directly downstream (SE) of the secondary clarifiers — taken as the UV building (2023 tender: UV system + UV bypass chamber).", "refs": ["WAT_AER_UV_2023"] }
+        "headworks": { "ways": ["way/799495413"], "shape": "building", "basis": "ESTIMATE", "note": "≈440 m² OSM building on the west side, upstream of the primaries; OSM does not name it. No public site plan labels the headworks (TM2 Table 12 lists 3 perforated-plate screens + 2 vortex grit tanks, location not given). Still ESTIMATE.", "refs": ["ROW_TM2_2017","ROW_WWTMP_2018"] },
+        "solids":    { "ways": ["way/799495404"], "shape": "building", "basis": "ESTIMATE", "note": "Largest OSM building (≈2,130 m²) between primaries/digesters and aeration — taken as the WAS thickening (rotary drum) / centrifuge dewatering building. Still ESTIMATE: WWTMP 2018 Fig. 15 puts 'Add raw wastewater pump' immediately west of this building, so it may instead (or also) house the raw sewage pumping station.", "refs": ["ROW_TM2_2017","ROW_WWTMP_2018","WAT_T2024_198"] },
+        "disinfection": { "ways": ["way/799495409"], "shape": "building", "basis": "ESTIMATE", "note": "≈640 m² OSM building SE of the secondary clarifiers. WWTMP 2018 Fig. 15 places 'Add new effluent pump' at this building, i.e. it is the effluent pumping station; TM2 lists a 4-channel UV system and a new UV + effluent pumping arrangement, so UV is taken to be co-located. UV role still ESTIMATE (no plan labels it).", "refs": ["WAT_AER_UV_2023","ROW_WWTMP_2018","ROW_TM2_2017"] }
       },
       "unmapped": [],
-      "conflicts": []
+      "conflicts": ["Building 799495404 (modelled as solids) sits beside the WWTMP 2018 Fig. 15 'Add raw wastewater pump' box; its role (solids vs raw sewage pumping) is unresolved by public docs."]
     },
     "kitchener": {
       "plantWay": "way/154430088",

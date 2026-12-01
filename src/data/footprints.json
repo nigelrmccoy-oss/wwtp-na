@@ -17,7 +17,8 @@
   "TOR_FACILITY": "https://www.toronto.ca/services-payments/water-environment/managing-sewage-in-toronto/ashbridges-bay-treatment-plant/",
   "TOR_AR_2025": "https://www.toronto.ca/wp-content/uploads/2026/06/9914-2025-TAB-Annual-Report-Final-AODA.pdf",
   "KIT_T2022_195": "https://regionofwaterloo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/2fa4ef5e-4f5b-403b-9f62-74fd498c98c6",
-  "KIT_ENGAGE": "https://www.engagewr.ca/kitchener-wastewater-treatment-plant"
+  "KIT_ENGAGE": "https://www.engagewr.ca/kitchener-wastewater-treatment-plant",
+  "ROW_WWTMP_2018_FIG": "https://www.regionofwaterloo.ca/media/j45krx0g/ws2018wastewater_treatment_master_plan_wwtmp_final_report.pdf#page=174"
  },
  "plants": {
   "waterloo": {
@@ -26,15 +27,15 @@
    "units": {
     "primary": {
      "shape": "cyl",
-     "basis": "ESTIMATE",
-     "note": "Four OSM water=wastewater circles (\u2248403 m\u00b2 each, r\u224811 m) beside the digesters; smallest circular tanks upstream of aeration, so taken as primaries.",
+     "basis": "SOURCE",
+     "note": "TM2 Table 12: 4 circular primary clarifiers, 1,640 m\u00b2 total (410 m\u00b2 each) \u2014 matches the 4 OSM water=wastewater circles (406 m\u00b2 each, r\u224811.4 m) beside the digesters. WWTMP 2018 Fig. 15 (p.143) shows the same 4-circle group west of the main building.",
      "sources": [
       "https://www.openstreetmap.org/way/799495395",
       "https://www.openstreetmap.org/way/799495396",
       "https://www.openstreetmap.org/way/799495397",
       "https://www.openstreetmap.org/way/799495398",
       "https://www.regionofwaterloo.ca/media/tt5lt0qf/ws2018v2-tech_memo_2-wwtmp-current_status_and_capacity_assessment-may2017.pdf",
-      "https://projects.constructconnect.com/details/6311004-waterloo-wwtp-aeration-and-uv-bypass-upgrades"
+      "https://www.regionofwaterloo.ca/media/j45krx0g/ws2018wastewater_treatment_master_plan_wwtmp_final_report.pdf"
      ],
      "osm": [
       {
@@ -409,14 +410,15 @@
     },
     "secondary": {
      "shape": "cyl",
-     "basis": "ESTIMATE",
-     "note": "Four OSM content=sewage circles (\u22481,063 m\u00b2, r\u224818.4 m) downstream (east) of aeration.",
+     "basis": "SOURCE",
+     "note": "TM2 Table 12: 4 circular secondary clarifiers, 4,208 m\u00b2 total (1,052 m\u00b2 each) \u2014 matches the 4 OSM content=sewage circles (1,071 m\u00b2 each, r\u224818.5 m) east of aeration (also shown in WWTMP 2018 Fig. 15).",
      "sources": [
       "https://www.openstreetmap.org/way/799495388",
       "https://www.openstreetmap.org/way/799495389",
       "https://www.openstreetmap.org/way/799495390",
       "https://www.openstreetmap.org/way/799495391",
-      "https://www.regionofwaterloo.ca/media/tt5lt0qf/ws2018v2-tech_memo_2-wwtmp-current_status_and_capacity_assessment-may2017.pdf"
+      "https://www.regionofwaterloo.ca/media/tt5lt0qf/ws2018v2-tech_memo_2-wwtmp-current_status_and_capacity_assessment-may2017.pdf",
+      "https://www.regionofwaterloo.ca/media/j45krx0g/ws2018wastewater_treatment_master_plan_wwtmp_final_report.pdf"
      ],
      "osm": [
       {
@@ -1147,10 +1149,11 @@
     "headworks": {
      "shape": "building",
      "basis": "ESTIMATE",
-     "note": "\u2248440 m\u00b2 OSM building on the west side, upstream of the primaries; OSM does not name it.",
+     "note": "\u2248440 m\u00b2 OSM building on the west side, upstream of the primaries; OSM does not name it. No public site plan labels the headworks (TM2 Table 12 lists 3 perforated-plate screens + 2 vortex grit tanks, location not given). Still ESTIMATE.",
      "sources": [
       "https://www.openstreetmap.org/way/799495413",
-      "https://www.regionofwaterloo.ca/media/tt5lt0qf/ws2018v2-tech_memo_2-wwtmp-current_status_and_capacity_assessment-may2017.pdf"
+      "https://www.regionofwaterloo.ca/media/tt5lt0qf/ws2018v2-tech_memo_2-wwtmp-current_status_and_capacity_assessment-may2017.pdf",
+      "https://www.regionofwaterloo.ca/media/j45krx0g/ws2018wastewater_treatment_master_plan_wwtmp_final_report.pdf"
      ],
      "osm": [
       {
@@ -1184,10 +1187,11 @@
     "solids": {
      "shape": "building",
      "basis": "ESTIMATE",
-     "note": "Largest OSM building (\u22482,130 m\u00b2) between primaries/digesters and aeration \u2014 taken as the WAS thickening / centrifuge dewatering building. Could instead be the blower building (T2024-198).",
+     "note": "Largest OSM building (\u22482,130 m\u00b2) between primaries/digesters and aeration \u2014 taken as the WAS thickening (rotary drum) / centrifuge dewatering building. Still ESTIMATE: WWTMP 2018 Fig. 15 puts 'Add raw wastewater pump' immediately west of this building, so it may instead (or also) house the raw sewage pumping station.",
      "sources": [
       "https://www.openstreetmap.org/way/799495404",
       "https://www.regionofwaterloo.ca/media/tt5lt0qf/ws2018v2-tech_memo_2-wwtmp-current_status_and_capacity_assessment-may2017.pdf",
+      "https://www.regionofwaterloo.ca/media/j45krx0g/ws2018wastewater_treatment_master_plan_wwtmp_final_report.pdf",
       "https://regionofwaterloo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/4540397b-20eb-4462-b967-aa26e553180a"
      ],
      "osm": [
@@ -1314,10 +1318,12 @@
     "disinfection": {
      "shape": "building",
      "basis": "ESTIMATE",
-     "note": "\u2248640 m\u00b2 OSM building directly downstream (SE) of the secondary clarifiers \u2014 taken as the UV building (2023 tender: UV system + UV bypass chamber).",
+     "note": "\u2248640 m\u00b2 OSM building SE of the secondary clarifiers. WWTMP 2018 Fig. 15 places 'Add new effluent pump' at this building, i.e. it is the effluent pumping station; TM2 lists a 4-channel UV system and a new UV + effluent pumping arrangement, so UV is taken to be co-located. UV role still ESTIMATE (no plan labels it).",
      "sources": [
       "https://www.openstreetmap.org/way/799495409",
-      "https://projects.constructconnect.com/details/6311004-waterloo-wwtp-aeration-and-uv-bypass-upgrades"
+      "https://projects.constructconnect.com/details/6311004-waterloo-wwtp-aeration-and-uv-bypass-upgrades",
+      "https://www.regionofwaterloo.ca/media/j45krx0g/ws2018wastewater_treatment_master_plan_wwtmp_final_report.pdf",
+      "https://www.regionofwaterloo.ca/media/tt5lt0qf/ws2018v2-tech_memo_2-wwtmp-current_status_and_capacity_assessment-may2017.pdf"
      ],
      "osm": [
       {
@@ -1369,7 +1375,9 @@
    "notes": {},
    "excluded": [],
    "unmapped": [],
-   "conflicts": []
+   "conflicts": [
+    "Building 799495404 (modelled as solids) sits beside the WWTMP 2018 Fig. 15 'Add raw wastewater pump' box; its role (solids vs raw sewage pumping) is unresolved by public docs."
+   ]
   },
   "kitchener": {
    "plantWay": "way/154430088",

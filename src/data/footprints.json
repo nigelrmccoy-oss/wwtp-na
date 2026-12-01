@@ -20,7 +20,9 @@
   "KIT_ENGAGE": "https://www.engagewr.ca/kitchener-wastewater-treatment-plant",
   "STJ_MP_2013_FIG22": "https://media-003-ca.cdn.govstack.com/regionofwaterloo-018-ca/media/t0ulq1fg/stjacobselmirawastewatertreatmentmasterplan2013final-aoda.pdf#page=22",
   "ROW_WWTMP_2018_HESP": "https://www.regionofwaterloo.ca/media/j45krx0g/ws2018wastewater_treatment_master_plan_wwtmp_final_report.pdf#page=182",
-  "GALT_ECA_2008": "https://www.accessenvironment.ene.gov.on.ca/instruments/4685-7CNG8Y-14.pdf"
+  "GALT_ECA_2008": "https://www.accessenvironment.ene.gov.on.ca/instruments/4685-7CNG8Y-14.pdf",
+  "HAM_ECA_2014": "https://www.accessenvironment.ene.gov.on.ca/instruments/4476-96FNZ3-14.pdf",
+  "HAM_PW20043D": "https://pub-hamilton.escribemeetings.com/filestream.ashx?DocumentId=380111"
  },
  "plants": {
   "waterloo": {
@@ -3068,10 +3070,11 @@
     "primary": {
      "shape": "basin",
      "basis": "ESTIMATE",
-     "note": "Two \u22485,400 m\u00b2 OSM basins north of aeration \u2014 taken as the primary (CEPT) tanks.",
+     "note": "Two \u22485,450 m\u00b2 OSM basins (\u224879 \u00d7 70 m) south of aeration \u2014 taken as the primary (CEPT) blocks. Still ESTIMATE: ECA lists 12 rectangular primaries 76.2 \u00d7 12.5 m (\u224811,430 m\u00b2 total, i.e. ~6 per 79 \u00d7 70 block fits), but the original 4-tank South Plant clarifier block (4 \u00d7 73.2 \u00d7 16.6 m \u2248 66 \u00d7 73 m) has a similar outline, and no public plan labels either block.",
      "sources": [
       "https://www.openstreetmap.org/way/97928034",
       "https://www.openstreetmap.org/way/76979283",
+      "https://www.accessenvironment.ene.gov.on.ca/instruments/4476-96FNZ3-14.pdf",
       "https://www.hamilton.ca/sites/default/files/2023-02/wastewater-treatment-diagram-water-treatment-process-v2.pdf",
       "https://nacsworld.com/project/woodward-ave-wastewater-treatment-plant"
      ],
@@ -3153,7 +3156,7 @@
     "secondary": {
      "shape": "basin",
      "basis": "SOURCE",
-     "note": "Eight \u22481,267 m\u00b2 rectangular OSM basins. NACS: South Plant clarifiers expanded to six chain-and-flight units, 7,290 m\u00b2 total (1,215 m\u00b2 each) \u2014 matches tank size.",
+     "note": "Eight square OSM basins, 36.1 \u00d7 35.4 m (\u22481,275 m\u00b2) each = the NORTH Plant secondary clarifiers: ECA 1223-97YLC4 (2014) lists 'Eight (8) square tanks each 36.6 m x 36.6 m' with rotating sweep arms. The South Plant's six rectangular chain-and-flight clarifiers (NACS / PW20043(d)) are not separately mapped in OSM and are not modelled.",
      "sources": [
       "https://www.openstreetmap.org/way/446684235",
       "https://www.openstreetmap.org/way/446684236",
@@ -3163,6 +3166,7 @@
       "https://www.openstreetmap.org/way/446684240",
       "https://www.openstreetmap.org/way/446684241",
       "https://www.openstreetmap.org/way/446684242",
+      "https://www.accessenvironment.ene.gov.on.ca/instruments/4476-96FNZ3-14.pdf",
       "https://nacsworld.com/project/woodward-ave-wastewater-treatment-plant"
      ],
      "osm": [
@@ -4014,10 +4018,13 @@
     }
    ],
    "unmapped": [
-    "New chlorine contact tank (\u224810,420 m\u00b3) and headworks have no OSM polygon."
+    "New chlorine contact tank (\u224810,420 m\u00b3) and headworks have no OSM polygon.",
+    "South Plant secondary clarifiers: 6 rectangular tanks 73.2 \u00d7 16.6 m (ECA 2014 + NACS; 2 added 2019\u20132022) \u2014 no distinct OSM polygons identified.",
+    "New chlorine contact tank (~10,420 m\u00b3, NACS; in service Oct 2022 per PW20043(d)) \u2014 location not confirmed from public docs; disinfection stays a schematic ESTIMATE."
    ],
    "conflicts": [
-    "OSM shows 8 rectangular clarifier-sized basins; NACS describes 6 South Plant clarifiers \u2014 the other 2 may belong to the North Plant."
+    "RESOLVED 8 vs 6: OSM's eight square basins are the North Plant clarifiers (ECA 2014: 8 \u00d7 36.6 m squares; OSM 36.1 \u00d7 35.4 m); NACS's six are the South Plant rectangular clarifiers (4 \u2192 6 in the 2019\u20132022 upgrade, 7,290 m\u00b2 total). Both exist \u2014 14 secondary clarifiers in total; only the North 8 are modelled.",
+    "Primary vs South-clarifier role of the two \u224879 \u00d7 70 m OSM basins (way/97928034, way/76979283) is not settled by public docs (see primary note)."
    ]
   },
   "toronto-ashbridges-bay": {

@@ -19,7 +19,9 @@
     "KIT_ENGAGE": "https://www.engagewr.ca/kitchener-wastewater-treatment-plant",
     "STJ_MP_2013_FIG22": "https://media-003-ca.cdn.govstack.com/regionofwaterloo-018-ca/media/t0ulq1fg/stjacobselmirawastewatertreatmentmasterplan2013final-aoda.pdf#page=22",
     "ROW_WWTMP_2018_HESP": "https://www.regionofwaterloo.ca/media/j45krx0g/ws2018wastewater_treatment_master_plan_wwtmp_final_report.pdf#page=182",
-    "GALT_ECA_2008": "https://www.accessenvironment.ene.gov.on.ca/instruments/4685-7CNG8Y-14.pdf"
+    "GALT_ECA_2008": "https://www.accessenvironment.ene.gov.on.ca/instruments/4685-7CNG8Y-14.pdf",
+    "HAM_ECA_2014": "https://www.accessenvironment.ene.gov.on.ca/instruments/4476-96FNZ3-14.pdf",
+    "HAM_PW20043D": "https://pub-hamilton.escribemeetings.com/filestream.ashx?DocumentId=380111"
   },
   "plants": {
     "waterloo": {
@@ -76,8 +78,8 @@
       "plantWay": "way/778404147",
       "units": {
         "aeration":  { "ways": ["way/76979583","way/76979275"], "shape": "basin", "basis": "SOURCE", "note": "Two largest OSM water=basin outlines (≈18,000 m² each) — North and expanded South Plant aeration (South expanded 22,000 → 41,100 m³, plug flow).", "refs": ["HAM_NACS","HAM_CITY"] },
-        "primary":   { "ways": ["way/97928034","way/76979283"], "shape": "basin", "basis": "ESTIMATE", "note": "Two ≈5,400 m² OSM basins north of aeration — taken as the primary (CEPT) tanks.", "refs": ["HAM_DIAGRAM","HAM_NACS"] },
-        "secondary": { "ways": ["way/446684235","way/446684236","way/446684237","way/446684238","way/446684239","way/446684240","way/446684241","way/446684242"], "shape": "basin", "basis": "SOURCE", "note": "Eight ≈1,267 m² rectangular OSM basins. NACS: South Plant clarifiers expanded to six chain-and-flight units, 7,290 m² total (1,215 m² each) — matches tank size.", "refs": ["HAM_NACS"] },
+        "primary":   { "ways": ["way/97928034","way/76979283"], "shape": "basin", "basis": "ESTIMATE", "note": "Two ≈5,450 m² OSM basins (≈79 × 70 m) south of aeration — taken as the primary (CEPT) blocks. Still ESTIMATE: ECA lists 12 rectangular primaries 76.2 × 12.5 m (≈11,430 m² total, i.e. ~6 per 79 × 70 block fits), but the original 4-tank South Plant clarifier block (4 × 73.2 × 16.6 m ≈ 66 × 73 m) has a similar outline, and no public plan labels either block.", "refs": ["HAM_ECA_2014","HAM_DIAGRAM","HAM_NACS"] },
+        "secondary": { "ways": ["way/446684235","way/446684236","way/446684237","way/446684238","way/446684239","way/446684240","way/446684241","way/446684242"], "shape": "basin", "basis": "SOURCE", "note": "Eight square OSM basins, 36.1 × 35.4 m (≈1,275 m²) each = the NORTH Plant secondary clarifiers: ECA 1223-97YLC4 (2014) lists 'Eight (8) square tanks each 36.6 m x 36.6 m' with rotating sweep arms. The South Plant's six rectangular chain-and-flight clarifiers (NACS / PW20043(d)) are not separately mapped in OSM and are not modelled.", "refs": ["HAM_ECA_2014","HAM_NACS"] },
         "digesters": { "ways": ["way/257716585","way/257716586"], "shape": "building", "height": 10, "basis": "ESTIMATE", "note": "Two lobed OSM building outlines (3,953 m² each) shaped like paired round tanks — taken as the digester complex (City: three primary + one secondary digester).", "refs": ["HAM_CITY"] },
         "tertiary":  { "ways": ["way/43940787"], "shape": "building", "height": 9, "basis": "ESTIMATE", "note": "Largest OSM building on site (6,279 m², building=service) — taken as the Tertiary Treatment Facility (10 disk-filter trains, 63 MLD each).", "refs": ["HAM_NACS"] }
       },
@@ -85,8 +87,15 @@
         { "way": "way/43936913", "reason": "OSM water=reservoir inside the WWTP fence — not a process tank (v0.3.15 counted it as aeration, stretching the basin group to ~900 m)." },
         { "way": "way/149025723", "reason": "OSM water=river (Red Hill Creek) crosses the WWTP outline — not a process tank." }
       ],
-      "unmapped": ["New chlorine contact tank (≈10,420 m³) and headworks have no OSM polygon."],
-      "conflicts": ["OSM shows 8 rectangular clarifier-sized basins; NACS describes 6 South Plant clarifiers — the other 2 may belong to the North Plant."]
+      "unmapped": [
+        "New chlorine contact tank (≈10,420 m³) and headworks have no OSM polygon.",
+        "South Plant secondary clarifiers: 6 rectangular tanks 73.2 × 16.6 m (ECA 2014 + NACS; 2 added 2019–2022) — no distinct OSM polygons identified.",
+        "New chlorine contact tank (~10,420 m³, NACS; in service Oct 2022 per PW20043(d)) — location not confirmed from public docs; disinfection stays a schematic ESTIMATE."
+      ],
+      "conflicts": [
+        "RESOLVED 8 vs 6: OSM's eight square basins are the North Plant clarifiers (ECA 2014: 8 × 36.6 m squares; OSM 36.1 × 35.4 m); NACS's six are the South Plant rectangular clarifiers (4 → 6 in the 2019–2022 upgrade, 7,290 m² total). Both exist — 14 secondary clarifiers in total; only the North 8 are modelled.",
+        "Primary vs South-clarifier role of the two ≈79 × 70 m OSM basins (way/97928034, way/76979283) is not settled by public docs (see primary note)."
+      ]
     },
     "toronto-ashbridges-bay": {
       "plantWay": "way/265096981",

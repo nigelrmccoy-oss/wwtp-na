@@ -98,6 +98,9 @@ Plant outline: [way/265096981](https://www.openstreetmap.org/way/265096981)
 
 **Not in OSM (visible in ortho):**
 - Secondary clarifiers are not mapped separately in OSM.
+- Headworks = 'P' and 'D' Buildings (TAB 2025 Annual Report §2.2: P has 6 aerated grit channels + 6 screens, D has 5 screens + 4 grit channels). OSM buildings in the outline are unnamed, so neither can be matched without guessing; headworks stays a schematic ESTIMATE.
+- Disinfection: the new UV facility is under construction to 2027 (TAB 2025 AR, capital table); solids: new WAS thickening facility also under construction. No public plan locates either, so both stay schematic ESTIMATEs.
+- Primary: TAB 2025 AR §2.3 lists 12 primary clarification tanks; OSM maps 3 identical 2,734 m² outlines (likely grouped tank banks), so the modelled count (3) is lower than the real one.
 
 **Conflicts between datasets:**
 - The geo bake picked a 1,910 m² water polygon at (−316, −241) as a primary; live OSM puts it outside the WWTP outline, so it is dropped.

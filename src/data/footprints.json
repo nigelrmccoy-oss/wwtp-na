@@ -18,7 +18,9 @@
   "TOR_AR_2025": "https://www.toronto.ca/wp-content/uploads/2026/06/9914-2025-TAB-Annual-Report-Final-AODA.pdf",
   "KIT_T2022_195": "https://regionofwaterloo.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/2fa4ef5e-4f5b-403b-9f62-74fd498c98c6",
   "KIT_ENGAGE": "https://www.engagewr.ca/kitchener-wastewater-treatment-plant",
-  "STJ_MP_2013_FIG22": "https://media-003-ca.cdn.govstack.com/regionofwaterloo-018-ca/media/t0ulq1fg/stjacobselmirawastewatertreatmentmasterplan2013final-aoda.pdf#page=22"
+  "STJ_MP_2013_FIG22": "https://media-003-ca.cdn.govstack.com/regionofwaterloo-018-ca/media/t0ulq1fg/stjacobselmirawastewatertreatmentmasterplan2013final-aoda.pdf#page=22",
+  "ROW_WWTMP_2018_HESP": "https://www.regionofwaterloo.ca/media/j45krx0g/ws2018wastewater_treatment_master_plan_wwtmp_final_report.pdf#page=182",
+  "GALT_ECA_2008": "https://www.accessenvironment.ene.gov.on.ca/instruments/4685-7CNG8Y-14.pdf"
  },
  "plants": {
   "waterloo": {
@@ -2579,13 +2581,13 @@
     "primary": {
      "shape": "cyl",
      "basis": "ESTIMATE",
-     "note": "Three OSM wastewater circles (\u2248351 m\u00b2, r\u224810.6 m). Galt runs primaries and secondaries; OSM maps only these three, so they stand in for the primaries.",
+     "note": "Three OSM wastewater circles (\u2248353 m\u00b2, r\u224810.6 m). ESTIMATE and known-wrong: WWTMP 2018 Fig. 16 shows these are the Hespeler WWTP secondary clarifiers (this site is Hespeler \u2014 see conflicts); kept as stand-in primaries pending relocation to the real Galt site.",
      "sources": [
       "https://www.openstreetmap.org/way/831361022",
       "https://www.openstreetmap.org/way/831361023",
       "https://www.openstreetmap.org/way/831361021",
-      "https://www.regionofwaterloo.ca/media/tt5lt0qf/ws2018v2-tech_memo_2-wwtmp-current_status_and_capacity_assessment-may2017.pdf",
-      "https://calendar.regionofwaterloo.ca/Council/Detail/2020-06-24-1900-Council/8690f11e-6cee-4565-a917-abe300f7d111"
+      "https://www.regionofwaterloo.ca/media/j45krx0g/ws2018wastewater_treatment_master_plan_wwtmp_final_report.pdf#page=182",
+      "https://www.regionofwaterloo.ca/media/tt5lt0qf/ws2018v2-tech_memo_2-wwtmp-current_status_and_capacity_assessment-may2017.pdf"
      ],
      "osm": [
       {
@@ -2942,7 +2944,8 @@
     "Headworks, grit, UV and Plant A tanks have no OSM polygons; several buildings visible in the ortho are unmapped."
    ],
    "conflicts": [
-    "Role of the three circles (primary vs secondary) is not confirmed by a public site plan."
+    "SITE IDENTITY (unresolved, needs a relocation follow-up): the 'galt' plant location (43.423, \u221280.329) and its OSM outline way/337944783 (unnamed, fence) are the HESPELER WWTP, not Galt. WWTMP 2018 Fig. 16 'Conceptual Layout of Hespeler WWTP' (p.151, PDF p.182) shows this exact layout: twin circular secondary clarifiers + a 'New secondary clarifier' (the third circle, built by the 2025-05-30 Esri imagery), the lane aeration tank with the disinfection upgrade at its north end, and the new headworks/sludge thickener. The real Galt WWTP is 230 Water St S, Cambridge (2008 Amended CofA 2593-7G4JD8), = OSM way/281726696 (unnamed fence, \u224843.3399, \u221280.3151) with ~12 mapped tanks. Capacity/process data in plants.json are Galt's (TM2 Table 18).",
+    "Three-circle role: on public evidence (WWTMP Fig. 16) the circles way/831361021\u2013023 are Hespeler SECONDARY clarifiers (2 original + 1 new). They are left modelled as Galt 'primary' until the site is relocated; not changed here because swapping roles on the wrong site would not make it Galt. TM2 Table 18 Galt sizes for comparison: Plant A primaries 4 \u00d7 263 m\u00b2, Plant A secondaries 4 \u00d7 412 m\u00b2, Plant B secondaries 2 \u00d7 755 m\u00b2; OSM circles here are 353 m\u00b2 each \u2014 matches none exactly."
    ]
   },
   "hamilton-woodward": {

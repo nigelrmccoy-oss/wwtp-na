@@ -83,7 +83,7 @@ for pid, P in out['plants'].items():
         lines.append(f"| {uid} | {'**ESTIMATE**' if u['basis'] == 'ESTIMATE' else u['basis']} | {ways} | {u['note']} | {docs} |")
     for k, v in P['notes'].items():
         lines.append(f"| {k} | (v0.3.13 snap kept) | — | {v} | |")
-    for title, key in (('Excluded OSM features', 'excluded'), ('Not in OSM (visible in ortho)', 'unmapped'), ('Conflicts between datasets', 'conflicts')):
+    for title, key in (('Excluded OSM features', 'excluded'), ('Not modelled / not located in OSM', 'unmapped'), ('Conflicts between datasets', 'conflicts')):
         if P[key]:
             lines += ['', f'**{title}:**']
             lines += [f"- {e['way']}: {e['reason']}" if isinstance(e, dict) else f'- {e}' for e in P[key]]

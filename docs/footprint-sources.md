@@ -54,7 +54,7 @@ Plant outline: [way/337944783](https://www.openstreetmap.org/way/337944783)
 | aeration | **ESTIMATE** | [way/831361024](https://www.openstreetmap.org/way/831361024) (1270 m²) | 1,260 m² OSM wastewater rectangle with lanes — Plant B aeration (T2020-123 adds anoxic zone + diffusers). | [1](https://calendar.regionofwaterloo.ca/Council/Detail/2020-06-24-1900-Council/8690f11e-6cee-4565-a917-abe300f7d111) |
 | tertiary | **ESTIMATE** | [way/831361026](https://www.openstreetmap.org/way/831361026) (304 m²) | Only OSM building inside the fence (302 m², building=service) — taken as the disc-filter building (T2020-123 replaces sand filters with disc filtration). | [1](https://calendar.regionofwaterloo.ca/Council/Detail/2020-06-24-1900-Council/8690f11e-6cee-4565-a917-abe300f7d111) |
 
-**Not in OSM (visible in ortho):**
+**Not modelled / not located in OSM:**
 - Headworks, grit, UV and Plant A tanks have no OSM polygons; several buildings visible in the ortho are unmapped.
 
 **Conflicts between datasets:**
@@ -77,7 +77,7 @@ Plant outline: [way/778404147](https://www.openstreetmap.org/way/778404147)
 - way/43936913: OSM water=reservoir inside the WWTP fence — not a process tank (v0.3.15 counted it as aeration, stretching the basin group to ~900 m).
 - way/149025723: OSM water=river (Red Hill Creek) crosses the WWTP outline — not a process tank.
 
-**Not in OSM (visible in ortho):**
+**Not modelled / not located in OSM:**
 - New chlorine contact tank (≈10,420 m³) and headworks have no OSM polygon.
 - South Plant secondary clarifiers: 6 rectangular tanks 73.2 × 16.6 m (ECA 2014 + NACS; 2 added 2019–2022) — no distinct OSM polygons identified.
 - New chlorine contact tank (~10,420 m³, NACS; in service Oct 2022 per PW20043(d)) — location not confirmed from public docs; disinfection stays a schematic ESTIMATE.
@@ -96,7 +96,7 @@ Plant outline: [way/265096981](https://www.openstreetmap.org/way/265096981)
 | aeration | **ESTIMATE** | [way/69341280](https://www.openstreetmap.org/way/69341280) (38877 m²), [way/69341278](https://www.openstreetmap.org/way/69341278) (37019 m²) | Two large CanVec wastewater outlines (≈37,000–39,000 m²) — the aeration/secondary complexes. | [1](https://www.toronto.ca/services-payments/water-environment/managing-sewage-in-toronto/ashbridges-bay-treatment-plant/) [2](https://www.toronto.ca/wp-content/uploads/2026/06/9914-2025-TAB-Annual-Report-Final-AODA.pdf) |
 | digesters | (v0.3.13 snap kept) | — | OSM man_made=storage_tank rings (OSM-TAGGED role is generic storage tank; digester use per City facility page). | |
 
-**Not in OSM (visible in ortho):**
+**Not modelled / not located in OSM:**
 - Secondary clarifiers are not mapped separately in OSM.
 - Headworks = 'P' and 'D' Buildings (TAB 2025 Annual Report §2.2: P has 6 aerated grit channels + 6 screens, D has 5 screens + 4 grit channels). OSM buildings in the outline are unnamed, so neither can be matched without guessing; headworks stays a schematic ESTIMATE.
 - Disinfection: the new UV facility is under construction to 2027 (TAB 2025 AR, capital table); solids: new WAS thickening facility also under construction. No public plan locates either, so both stay schematic ESTIMATEs.
@@ -120,7 +120,7 @@ Plant outline: [way/816956510](https://www.openstreetmap.org/way/816956510)
 **Excluded OSM features:**
 - way/506577992: Semi-permanent cover over the 2 secondary clarifiers (MP 2013 §6.4); the clarifiers are modelled inside its outline instead of the cover.
 
-**Not in OSM (visible in ortho):**
+**Not modelled / not located in OSM:**
 - Aerated sludge holding tank and UV channel have no OSM polygon.
 
 **Conflicts between datasets:**

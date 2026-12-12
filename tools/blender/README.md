@@ -14,6 +14,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit as L
 ```
 
+The `kit.py` module is automatically copied from `/mnt/240G/ai/coder/shared-blender/swo-pipelines/tools/blender/swo_lib.py` before your edit is checked.
+
 ## Available Generators
 
 ### Basic Structures

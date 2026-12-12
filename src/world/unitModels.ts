@@ -1,9 +1,11 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import type { GisUnitSnap } from './gisLayout';
+import { buildWwtpUnits } from '../models/procedural/wwtp_units';
 
 let gltfLoader: GLTFLoader | null = null;
 let gltfPromise: Promise<THREE.Group> | null = null;
+let proceduralScene: THREE.Group | null = null;
 
 export async function addUnitModels(
   parent: THREE.Object3D,
@@ -17,7 +19,7 @@ export async function addUnitModels(
     gltfLoader = new GLTFLoader();
   }
 
-  // Load the GLB file once and cache the promise
+  // Load the GLB file once and cache the promise (for models that still use GLB)
   if (!gltfPromise) {
     const modelUrl = opts?.url || '/models/wwtp_units.glb';
     gltfPromise = gltfLoader.loadAsync(modelUrl)
@@ -34,8 +36,14 @@ export async function addUnitModels(
       });
   }
 
+  // Build procedural models once and cache the scene
+  if (!proceduralScene) {
+    proceduralScene = buildWwtpUnits();
+  }
+
   try {
     const gltfScene = await gltfPromise;
+    const sceneToUse = proceduralScene || gltfScene;
 
     for (const snap of snaps) {
       let modelNode: THREE.Object3D | null = null;
@@ -49,11 +57,11 @@ export async function addUnitModels(
       switch (snap.kind) {
         case 'cyl':
           if (snap.label?.includes('primary')) {
-            modelNode = gltfScene.getObjectByName('primary_clarifier')?.clone() || null;
+            modelNode = sceneToUse.getObjectByName('primary_clarifier')?.clone() || null;
           } else if (snap.label?.includes('digest')) {
-            modelNode = gltfScene.getObjectByName('digester')?.clone() || null;
+            modelNode = sceneToUse.getObjectByName('digester')?.clone() || null;
           } else {
-            modelNode = gltfScene.getObjectByName('secondary_clarifier')?.clone() || null;
+            modelNode = sceneToUse.getObjectByName('secondary_clarifier')?.clone() || null;
           }
           if (modelNode && snap.radiusM) {
             modelNode.scale.set(snap.radiusM, snap.radiusM, snap.radiusM);
@@ -61,31 +69,31 @@ export async function addUnitModels(
           break;
 
         case 'basin':
-          modelNode = gltfScene.getObjectByName('aeration_tank')?.clone() || null;
+          modelNode = sceneToUse.getObjectByName('aeration_tank')?.clone() || null;
           if (modelNode && snap.widthM && snap.depthM) {
             modelNode.scale.set(snap.widthM, 1, snap.depthM);
           }
           break;
 
         case 'ditch':
-          modelNode = gltfScene.getObjectByName('oxidation_ditch')?.clone() || null;
+          modelNode = sceneToUse.getObjectByName('oxidation_ditch')?.clone() || null;
           break;
 
         case 'uv':
         case 'chlorine':
-          modelNode = gltfScene.getObjectByName('uv_channel')?.clone() || null;
+          modelNode = sceneToUse.getObjectByName('uv_channel')?.clone() || null;
           break;
 
         case 'rect':
           if (snap.building) {
             if (snap.label?.includes('blower')) {
-              modelNode = gltfScene.getObjectByName('blower_building')?.clone() || null;
+              modelNode = sceneToUse.getObjectByName('blower_building')?.clone() || null;
             } else if (snap.label?.includes('head')) {
-              modelNode = gltfScene.getObjectByName('headworks')?.clone() || null;
+              modelNode = sceneToUse.getObjectByName('headworks')?.clone() || null;
             } else if (snap.label?.includes('sludge') || snap.label?.includes('dewater')) {
-              modelNode = gltfScene.getObjectByName('sludge_building')?.clone() || null;
+              modelNode = sceneToUse.getObjectByName('sludge_building')?.clone() || null;
             } else {
-              modelNode = gltfScene.getObjectByName('admin_building')?.clone() || null;
+              modelNode = sceneToUse.getObjectByName('admin_building')?.clone() || null;
             }
             if (modelNode && snap.widthM && snap.depthM && snap.buildingHeightM) {
               modelNode.scale.set(snap.widthM, snap.buildingHeightM, snap.depthM);
